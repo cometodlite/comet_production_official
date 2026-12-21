@@ -3,6 +3,7 @@ import Link from "next/link";
 import { logout } from "@/app/actions/auth";
 import { getStaffGroupAreaHref, getStaffGroupLabel } from "@/lib/auth/staff-groups";
 import { requireStaffUser } from "@/lib/auth/current-user";
+import { canAccessPortal } from "@/lib/auth/portal-access";
 
 export const metadata: Metadata = {
   title: "사원 페이지",
@@ -59,6 +60,14 @@ export default async function StaffPage() {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
+          {canAccessPortal(user.staffGroup) && (
+            <Link
+              href="/staff/portal"
+              className="rounded-lg border border-indigo-400/40 px-5 py-3 text-sm font-semibold text-indigo-200 transition hover:border-indigo-300 hover:text-white"
+            >
+              개발자 포털
+            </Link>
+          )}
           <Link
             href="/staff/settings"
             className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-black transition hover:bg-amber-200"

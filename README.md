@@ -68,6 +68,12 @@ Staff who need a signup code can use `/contact?type=staff-code` to send a staff 
 
 Set `CRON_SECRET` in every Vercel environment so `vercel.json`'s hourly cron (`/api/security/scan`) can authenticate — Vercel automatically sends `Authorization: Bearer $CRON_SECRET` on cron-triggered requests once that variable is set.
 
+`vercel.json` crons only run on Vercel. A self-hosted (Docker) deployment needs its own hourly scheduler that calls `/api/security/scan` with the same bearer header.
+
+## Developer Portal
+
+`/staff/portal` is an internal page for `COMET DEVELOPS`, `COMET Dev.`, and `COMET 이사회` accounts. It shows live availability and response time for the services listed in `src/lib/status/services.ts` (refreshed every 30 seconds while open, via `/api/status`) and project status from `src/data/developers.ts`. No uptime history is stored and no alerts are sent.
+
 Staff codes are separated by staff group and should be configured as server-side environment variables:
 
 ```bash
