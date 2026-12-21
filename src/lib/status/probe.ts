@@ -1,6 +1,6 @@
 import "server-only";
 
-import { MONITORED_SERVICES, type MonitoredService } from "@/lib/status/services";
+import { getMonitoredServices, type MonitoredService } from "@/lib/status/services";
 
 export type ServiceState = "up" | "degraded" | "down";
 
@@ -60,7 +60,7 @@ let cached: { at: number; snapshot: Promise<StatusSnapshot> } | null = null;
 export function getStatusSnapshot(): Promise<StatusSnapshot> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.snapshot;
 
-  const snapshot = Promise.all(MONITORED_SERVICES.map(probeService)).then((services) => ({
+  const snapshot = Promise.all(getMonitoredServices().map(probeService)).then((services) => ({
     checkedAt: new Date().toISOString(),
     services,
   }));

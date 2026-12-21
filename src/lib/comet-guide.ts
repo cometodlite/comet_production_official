@@ -1,4 +1,5 @@
 import "server-only";
+import { isAcistantRetired } from "@/lib/acistant-retirement";
 import { neon } from "@neondatabase/serverless";
 import { createHash } from "node:crypto";
 
@@ -122,7 +123,9 @@ export async function askCometGuide(history: CometGuideMessage[]): Promise<{ ok:
       signal: AbortSignal.timeout(30_000),
       body: JSON.stringify({
         model: "gpt-4.1-mini",
-        instructions: COMET_GUIDE_SYSTEM_PROMPT,
+        instructions: isAcistantRetired()
+          ? `${COMET_GUIDE_SYSTEM_PROMPT}\n\n최신 변동(위 내용보다 우선): ACistant는 2026년 12월 31일에 폐기되었다. 현재 서비스로 안내하지 않는다.`
+          : COMET_GUIDE_SYSTEM_PROMPT,
         input: history.map((m) => ({
           role: m.role,
           content: [{ type: m.role === "user" ? "input_text" : "output_text", text: m.content }],

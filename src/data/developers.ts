@@ -1,3 +1,5 @@
+import { isAcistantRetired } from "@/lib/acistant-retirement";
+
 export type DevWorkStatus = "live" | "development" | "beta" | "ending" | "discontinued" | "abandoned" | "retiring";
 
 export const STATUS_META: Record<DevWorkStatus, { ko: string; en: string; className: string }> = {
@@ -110,9 +112,18 @@ export const developers: Developer[] = [
       },
       {
         name: "ACistant",
-        description: { ko: "코딩 전용 AI 어시스턴트. 2026년 12월 31일에 폐기됩니다.", en: "A coding assistant. It will be retired on December 31, 2026." },
-        status: "retiring",
-        url: "https://comet.kenet.co.kr/acistant",
+        // 종료 시각이 지나면 배포 없이 "폐기"로 바뀌도록 읽을 때마다 판단한다.
+        get description() {
+          return isAcistantRetired()
+            ? { ko: "코딩 전용 AI 어시스턴트. 2026년 12월 31일에 폐기되었습니다.", en: "A coding assistant. It was retired on December 31, 2026." }
+            : { ko: "코딩 전용 AI 어시스턴트. 2026년 12월 31일에 폐기됩니다.", en: "A coding assistant. It will be retired on December 31, 2026." };
+        },
+        get status(): DevWorkStatus {
+          return isAcistantRetired() ? "abandoned" : "retiring";
+        },
+        get url() {
+          return isAcistantRetired() ? undefined : "https://comet.kenet.co.kr/acistant";
+        },
       },
       {
         name: "Study Lab",

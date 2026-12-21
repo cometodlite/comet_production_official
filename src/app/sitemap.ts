@@ -1,9 +1,12 @@
 import { MetadataRoute } from "next";
+import { isAcistantRetired } from "@/lib/acistant-retirement";
 
 const BASE_URL = "https://comet.kenet.co.kr";
 
+export const revalidate = 60;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/entertainers`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
@@ -16,4 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/acistant`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
   ];
+
+  return isAcistantRetired() ? entries.filter((entry) => entry.url !== `${BASE_URL}/acistant`) : entries;
 }

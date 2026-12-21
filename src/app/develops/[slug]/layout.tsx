@@ -7,6 +7,9 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// 날짜에 따라 바뀌는 프로젝트 상태가 빌드 시점에 굳지 않도록 주기적으로 다시 만든다.
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return developers.filter((d) => d.hasPage).map((d) => ({ slug: d.slug }));
 }

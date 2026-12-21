@@ -5,6 +5,7 @@ import {
   reserveAcistantRequest,
   type AcistantMessage,
 } from "@/lib/acistant";
+import { isAcistantRetired } from "@/lib/acistant-retirement";
 import { ACISTANT_DEFAULT_MODEL, isAcistantModel, type AcistantModel } from "@/lib/acistant-models";
 
 export const runtime = "nodejs";
@@ -32,6 +33,10 @@ function parseMessages(raw: unknown): AcistantMessage[] {
 }
 
 export async function POST(request: Request) {
+  if (isAcistantRetired()) {
+    return Response.json({ error: "ACistant 서비스는 종료되었습니다." }, { status: 410 });
+  }
+
   const allowed = await reserveAcistantRequest(getClientIp(request));
   if (!allowed) {
     return Response.json(
