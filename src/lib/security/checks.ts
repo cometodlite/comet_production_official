@@ -7,7 +7,7 @@ import type { SecurityTarget } from "@/lib/security/targets";
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
 
 export type SecurityFinding = {
-  category: "tls" | "headers" | "exposure" | "dns";
+  category: "tls" | "headers" | "exposure" | "dns" | "cve";
   severity: Severity;
   title: string;
   detail: string;

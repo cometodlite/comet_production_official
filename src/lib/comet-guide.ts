@@ -80,8 +80,14 @@ COMET PRODUCTION은 KE NETWORK 산하의 종합 프로덕션으로 2024년 8월 
 - COMET ENTERTAINERS: 방송·크리에이터·아티스트 소속사. 소속 아티스트 소개는 /entertainers 페이지에서 볼 수 있다.
 - COMET DEVELOPS: 게임·웹 개발 자회사. 게임 개발, 게임 관리·배급, KE 그룹 기술 지원을 담당한다. 대표작으로 웹게임 HCSiG(해킹코드 시뮬레이션)가 있으며 /develops 페이지에서 프로젝트를 볼 수 있다.
 
-COMET AI: COMET DEVELOPS가 만든 AI 서비스 브랜드로, 학습을 돕는 Stutant(현재 1.61)와 일상을 돕는 DAILIA(현재 Beta 0.61)로 구성된다. 두 AI는 stutant.kenet.co.kr 한 사이트 안에서 상단 전환 버튼으로 오갈 수 있다. 현재는 소수 사용자 대상 초대 베타 단계다. 자세한 소개는 /news/comet-ai 뉴스 기사를 안내한다.
-(참고: COMET EDU는 2026년 7월 17일 공식 해산되었고 StudyLab은 2026년 8월 1일 서비스가 종료된다 — 더는 운영하지 않는 서비스이므로 현재 서비스로 안내하지 않는다.)
+COMET AI: COMET DEVELOPS가 만든 AI 서비스 브랜드로, 학습을 돕는 Stutant(현재 1.61)와 일상을 돕는 DAILIA(현재 Beta 0.61)로 구성된다. 두 AI는 COMET AI에 편입되어 있으며 stutant.kenet.co.kr 한 사이트 안에서 상단 전환 버튼으로 오갈 수 있다. 현재는 소수 사용자 대상 초대 베타 단계다. Minit.이 COMET AI 산하 Stutant를 합병한다. 자세한 소개는 /news/comet-ai 뉴스 기사를 안내한다.
+(참고: COMET EDU는 2026년 7월 17일 공식 해산되었고 StudyLab은 서비스가 종료되어 폐기되었다. StudyLab의 후속 서비스는 Minit.(minit.cometprod.com, 모바일 우선 시험 대비 학습 플랫폼)이다.)
+
+서비스 변동 사항:
+- Aquarelle: 웹 리듬게임 PULSE BLOOM이 Aquarelle라는 이름으로 다시 개발을 시작했다. 아직 개발 중이다.
+- ACistant: 2026년 12월 31일에 폐기될 예정이다. 그 날짜 이후에는 현재 서비스로 안내하지 않는다.
+- COMET Bundle: 폐기되었다. 현재 서비스로 안내하지 않는다.
+- cometprod.com: 사용하지 않는 외부 페이지다. 공식 홈페이지로 안내하지 않는다.
 
 채용: 상시채용 중이며 아티스트 매니저(ENTERTAINERS), 게임 기획자(DEVELOPS), 프론트엔드 개발자(DEVELOPS) 포지션이 있다. /careers 페이지에서 상세 내용을 확인하고 /contact 페이지로 지원할 수 있다.
 

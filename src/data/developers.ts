@@ -1,4 +1,4 @@
-export type DevWorkStatus = "live" | "development" | "beta" | "ending" | "discontinued" | "abandoned";
+export type DevWorkStatus = "live" | "development" | "beta" | "ending" | "discontinued" | "abandoned" | "retiring";
 
 export const STATUS_META: Record<DevWorkStatus, { ko: string; en: string; className: string }> = {
   live:         { ko: "운영 중",         en: "Live",              className: "text-green-300 border-green-500/30 bg-green-500/10" },
@@ -7,6 +7,7 @@ export const STATUS_META: Record<DevWorkStatus, { ko: string; en: string; classN
   ending:       { ko: "서비스 종료 예정", en: "Service Ending",    className: "text-amber-300 border-amber-500/30 bg-amber-500/10" },
   discontinued: { ko: "개발 중단",       en: "Discontinued",      className: "text-orange-300 border-orange-500/30 bg-orange-500/10" },
   abandoned:    { ko: "폐기",           en: "Abandoned",         className: "text-white/40 border-white/15 bg-white/5" },
+  retiring:     { ko: "폐기 예정",       en: "Retiring",          className: "text-amber-300 border-amber-500/30 bg-amber-500/10" },
 };
 
 export type DevWork = {
@@ -57,8 +58,8 @@ export const developers: Developer[] = [
     role: { ko: "웹 개발자", en: "Web Developer" },
     number: "02",
     description: {
-      ko: "HTML/CSS/JS와 React를 중심으로 웹사이트 및 관련 웹개발을 담당합니다. COMET PRODUCTION 웹사이트 전반과 Stutant, DAILIA를 개발했으며, 두 AI는 COMET AI로 통칭됩니다. HCSiG 시리즈 등 웹게임도 개발했습니다.",
-      en: "Builds websites and related web experiences with HTML/CSS/JS and React. Developed the COMET PRODUCTION website, Stutant, and DAILIA, which are collectively known as COMET AI, as well as web games including the HCSiG series.",
+      ko: "HTML/CSS/JS와 React를 중심으로 웹사이트 및 관련 웹개발을 담당합니다. COMET PRODUCTION 웹사이트 전반과 Stutant, DAILIA를 개발했으며, 두 AI는 COMET AI에 편입되었습니다. HCSiG 시리즈 등 웹게임도 개발했습니다.",
+      en: "Builds websites and related web experiences with HTML/CSS/JS and React. Developed the COMET PRODUCTION website, Stutant, and DAILIA (both now part of COMET AI), as well as web games including the HCSiG series.",
     },
     specialties: ["HTML / CSS / JS", "REACT", "WEB GAMES"],
     games: [
@@ -74,9 +75,9 @@ export const developers: Developer[] = [
         status: "abandoned",
       },
       {
-        name: "PULSE BLOOM",
-        description: { ko: "꽃이 핀다라는 것을 모티브로 한 웹 기반 리듬게임.", en: "A web-based rhythm game motivated by blooming flowers." },
-        status: "discontinued",
+        name: "Aquarelle",
+        description: { ko: "PULSE BLOOM이 Aquarelle라는 이름으로 다시 개발을 시작했습니다. 꽃이 핀다라는 것을 모티브로 한 웹 기반 리듬게임.", en: "PULSE BLOOM, back in development as Aquarelle. A web-based rhythm game motivated by blooming flowers." },
+        status: "development",
       },
       {
         name: "PROJECT: HW",
@@ -97,18 +98,35 @@ export const developers: Developer[] = [
     web: [
       { name: "COMET PRODUCTION Co. 홈페이지", status: "live" },
       {
+        name: "Minit.",
+        description: { ko: "Study Lab의 후속 서비스. 모바일 우선 시험 대비 학습 플랫폼이며, COMET AI 산하 Stutant를 합병합니다.", en: "The successor to Study Lab: a mobile-first exam prep platform. It merges Stutant from COMET AI." },
+        status: "live",
+        url: "https://minit.cometprod.com",
+      },
+      {
+        name: "ACistant",
+        description: { ko: "코딩 전용 AI 어시스턴트. 2026년 12월 31일에 폐기됩니다.", en: "A coding assistant. It will be retired on December 31, 2026." },
+        status: "retiring",
+        url: "https://comet.kenet.co.kr/acistant",
+      },
+      {
         name: "Study Lab",
-        description: { ko: "2026년 7월 17일 서비스 종료를 발표했으며, 2026년 8월 1일 공식 서비스를 종료합니다.", en: "Service closure was announced on July 17, 2026, with official service ending on August 1, 2026." },
-        status: "ending",
+        description: { ko: "서비스를 종료하고 폐기되었습니다. 후속 서비스는 Minit.입니다.", en: "The service has ended and been retired. Its successor is Minit." },
+        status: "abandoned",
+      },
+      {
+        name: "COMET Bundle",
+        description: { ko: "폐기된 서비스입니다.", en: "A retired service." },
+        status: "abandoned",
       },
       {
         name: "COMET AI",
-        description: { ko: "Stutant와 DAILIA를 하나로 연결하는 COMET AI 서비스 브랜드.", en: "The COMET AI service brand connecting Stutant and DAILIA." },
+        description: { ko: "Stutant와 DAILIA가 편입된 COMET AI 서비스 브랜드.", en: "The COMET AI service brand, now home to Stutant and DAILIA." },
         status: "beta",
         children: [
           {
             name: "Stutant",
-            description: { ko: "학습을 돕는 AI 작업 공간", en: "An AI workspace for learning" },
+            description: { ko: "학습을 돕는 AI 작업 공간. Minit.에 합병됩니다.", en: "An AI workspace for learning. Being merged into Minit." },
             status: "beta",
             url: "https://stutant.kenet.co.kr",
           },

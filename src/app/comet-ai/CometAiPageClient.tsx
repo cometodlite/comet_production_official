@@ -137,6 +137,13 @@ export default function CometAiPageClient({
             </p>
           </div>
         </div>
+
+        <p className="mt-5 text-center text-sm text-white/50">
+          {t("Minit.이 COMET AI 산하 Stutant를 합병합니다.", "Minit. is merging Stutant from COMET AI.")}{" "}
+          <a href="https://minit.cometprod.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:underline">
+            {t("Minit. 살펴보기", "Visit Minit.")} →
+          </a>
+        </p>
       </section>
 
       {/* ── Stutant ── */}

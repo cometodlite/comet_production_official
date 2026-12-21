@@ -16,7 +16,15 @@ function StatusBadge({ status }: { status: DevWork["status"] }) {
   );
 }
 
-function WorkCard({ work }: { work: DevWork }) {
+function WorkCard({ work, isGame = false }: { work: DevWork; isGame?: boolean }) {
+  return (
+    <StaggerItem>
+      <WorkCardBody work={work} isGame={isGame} />
+    </StaggerItem>
+  );
+}
+
+function WorkCardBody({ work, isGame = false }: { work: DevWork; isGame?: boolean }) {
   const { t, lang } = useLang();
   const Wrapper = work.url ? motion.a : motion.div;
   const wrapperProps = work.url
@@ -24,31 +32,49 @@ function WorkCard({ work }: { work: DevWork }) {
     : {};
 
   return (
-    <StaggerItem>
-      <Wrapper
-        {...wrapperProps}
-        className={`block h-full rounded-2xl border p-6 transition-all ${work.url ? "hover:border-[#6C7CFF]/60 hover:-translate-y-1 group" : ""}`}
-        style={{ borderColor: "rgba(108,124,255,0.2)", background: "rgba(108,124,255,0.04)" }}
-        whileHover={work.url ? { y: -4, transition: { duration: 0.2 } } : undefined}
-      >
-        <div className="mb-3">
-          <StatusBadge status={work.status} />
-        </div>
-        <h4 className="font-bold text-white mb-1.5 group-hover:text-[#9ba8ff] transition-colors">
-          {work.name}
-        </h4>
-        {work.description && (
-          <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
-            {lang === "ko" ? work.description.ko : work.description.en}
-          </p>
-        )}
-        {work.url && (
-          <p className="text-xs font-semibold mt-3" style={{ color: "#6C7CFF" }}>
-            {t("플레이하기", "Play Now")} →
-          </p>
-        )}
-      </Wrapper>
-    </StaggerItem>
+    <Wrapper
+      {...wrapperProps}
+      className={`block h-full rounded-2xl border p-6 transition-all ${work.url ? "hover:border-[#6C7CFF]/60 hover:-translate-y-1 group" : ""}`}
+      style={{ borderColor: "rgba(108,124,255,0.2)", background: "rgba(108,124,255,0.04)" }}
+      whileHover={work.url ? { y: -4, transition: { duration: 0.2 } } : undefined}
+    >
+      <div className="mb-3">
+        <StatusBadge status={work.status} />
+      </div>
+      <h4 className="font-bold text-white mb-1.5 group-hover:text-[#9ba8ff] transition-colors">
+        {work.name}
+      </h4>
+      {work.description && (
+        <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
+          {lang === "ko" ? work.description.ko : work.description.en}
+        </p>
+      )}
+      {work.url && (
+        <p className="text-xs font-semibold mt-3" style={{ color: "#6C7CFF" }}>
+          {isGame ? t("플레이하기", "Play Now") : t("바로가기", "Open")} →
+        </p>
+      )}
+    </Wrapper>
+  );
+}
+
+// 접힌 상태에서는 스크롤 애니메이션이 걸리지 않도록 StaggerItem 없이 그린다.
+function AbandonedWorks({ works }: { works: DevWork[] }) {
+  const { t } = useLang();
+  if (works.length === 0) return null;
+
+  return (
+    <details className="group/abandoned mt-4">
+      <summary className="cursor-pointer list-none rounded-lg border border-white/10 px-4 py-3 text-center text-sm font-semibold text-white/50 transition-colors hover:border-white/25 hover:text-white/80 [&::-webkit-details-marker]:hidden">
+        <span className="group-open/abandoned:hidden">{t("폐기된 항목 펼치기", "Show retired items")} ({works.length})</span>
+        <span className="hidden group-open/abandoned:inline">{t("폐기된 항목 접기", "Hide retired items")}</span>
+      </summary>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {works.map((work) => (
+          <WorkCardBody key={work.name} work={work} />
+        ))}
+      </div>
+    </details>
   );
 }
 
@@ -57,11 +83,11 @@ function CometAiSuite({ work }: { work: DevWork }) {
 
   return (
     <StaggerItem className="sm:col-span-2">
-      <section
-        className="grid overflow-hidden rounded-lg border md:grid-cols-[minmax(0,1fr)_0.9fr]"
+      <details
+        className="group/suite overflow-hidden rounded-lg border"
         style={{ borderColor: "rgba(34,211,238,0.28)", background: "rgba(6,182,212,0.045)" }}
       >
-        <div className="p-7 md:p-8">
+        <summary className="cursor-pointer list-none p-7 transition-colors hover:bg-cyan-300/[0.05] md:p-8 [&::-webkit-details-marker]:hidden">
           <div className="mb-4"><StatusBadge status={work.status} /></div>
           <p className="text-xs font-bold tracking-[0.3em] text-cyan-300">AI SERVICE SUITE</p>
           <h4 className="mt-3 text-2xl font-black text-white">{work.name}</h4>
@@ -70,9 +96,13 @@ function CometAiSuite({ work }: { work: DevWork }) {
               {lang === "ko" ? work.description.ko : work.description.en}
             </p>
           )}
-        </div>
+          <p className="mt-4 text-sm font-semibold text-cyan-300">
+            <span className="group-open/suite:hidden">{t("펼치기", "Expand")} ▾</span>
+            <span className="hidden group-open/suite:inline">{t("접기", "Collapse")} ▴</span>
+          </p>
+        </summary>
 
-        <div className="border-t border-cyan-300/15 md:border-l md:border-t-0">
+        <div className="border-t border-cyan-300/15">
           {work.children?.map((service, index) => (
             <motion.a
               key={service.name}
@@ -99,7 +129,7 @@ function CometAiSuite({ work }: { work: DevWork }) {
             </motion.a>
           ))}
         </div>
-      </section>
+      </details>
     </StaggerItem>
   );
 }
@@ -115,7 +145,7 @@ export default function DeveloperPage({
   const developer = developers.find((d) => d.slug === slug && d.hasPage);
   if (!developer) return null;
 
-  const standardWebWorks = developer.web.filter((work) => work.name !== "COMET AI");
+  const standardWebWorks = developer.web.filter((work) => work.name !== "COMET AI" && work.status !== "abandoned");
   const cometAi = developer.web.find((work) => work.name === "COMET AI");
 
   return (
@@ -175,10 +205,11 @@ export default function DeveloperPage({
               {t("게임", "GAMES")}
             </p>
             <StaggerContainer className="grid sm:grid-cols-2 gap-4">
-              {developer.games.map((work) => (
-                <WorkCard key={work.name} work={work} />
+              {developer.games.filter((work) => work.status !== "abandoned").map((work) => (
+                <WorkCard key={work.name} work={work} isGame />
               ))}
             </StaggerContainer>
+            <AbandonedWorks works={developer.games.filter((work) => work.status === "abandoned")} />
           </FadeUp>
         )}
 
@@ -194,6 +225,7 @@ export default function DeveloperPage({
               ))}
               {cometAi && <CometAiSuite work={cometAi} />}
             </StaggerContainer>
+            <AbandonedWorks works={developer.web.filter((work) => work.status === "abandoned")} />
           </FadeUp>
         )}
 

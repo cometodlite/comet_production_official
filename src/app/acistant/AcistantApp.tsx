@@ -297,6 +297,9 @@ export default function AcistantApp() {
             ))}
           </select>
         </header>
+        <p role="note" className="border-b border-amber-500/20 bg-amber-500/10 px-4 py-2 text-center text-[12px] text-amber-200">
+          ACistant는 2026년 12월 31일에 폐기됩니다.
+        </p>
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto">
           <div className="mx-auto w-full max-w-3xl px-4 py-6">

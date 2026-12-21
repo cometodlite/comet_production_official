@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { triggerSecurityScan } from "@/app/actions/security";
-import type { SecurityScanRun } from "@/lib/security/store";
+import type { ScanMode, SecurityScanRun } from "@/lib/security/store";
 import type { Severity } from "@/lib/security/checks";
 
 const SEVERITY_STYLE: Record<Severity, { label: string; className: string }> = {
@@ -19,7 +19,10 @@ const CATEGORY_LABEL: Record<string, string> = {
   headers: "보안 헤더",
   exposure: "민감 정보 노출",
   dns: "DNS/도메인",
+  cve: "CVE",
 };
+
+const MODE_LABEL: Record<ScanMode, string> = { standard: "일반 스캔", deep: "정밀 스캔" };
 
 const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low", "info"];
 
@@ -33,21 +36,32 @@ function formatRelativeTime(iso: string) {
   return new Date(iso).toLocaleString("ko-KR");
 }
 
-export default function SecurityScanPanel({ initialRun }: { initialRun: SecurityScanRun | null }) {
-  const [run, setRun] = useState(initialRun);
+export default function SecurityScanPanel({
+  initialStandard,
+  initialDeep,
+}: {
+  initialStandard: SecurityScanRun | null;
+  initialDeep: SecurityScanRun | null;
+}) {
+  const [runs, setRuns] = useState({ standard: initialStandard, deep: initialDeep });
+  const [view, setView] = useState<ScanMode>("standard");
+  const [scanning, setScanning] = useState<ScanMode | null>(null);
+  const run = runs[view];
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
-  const handleRefresh = () => {
+  const handleScan = (mode: ScanMode) => {
     setError(null);
+    setScanning(mode);
+    setView(mode);
     startTransition(async () => {
-      const result = await triggerSecurityScan();
+      const result = await triggerSecurityScan(mode);
       if ("error" in result) {
         setError(result.error);
         return;
       }
-      setRun(result.run);
+      setRuns((previous) => ({ ...previous, [mode]: result.run }));
       router.refresh();
     });
   };
@@ -70,19 +84,40 @@ export default function SecurityScanPanel({ initialRun }: { initialRun: Security
                 {run.trigger === "manual" ? "수동 실행" : "자동 실행 (매시간)"}
               </>
             ) : (
-              "아직 스캔 기록이 없습니다."
+              `아직 ${MODE_LABEL[view]} 기록이 없습니다.`
             )}
           </p>
           {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
         </div>
-        <button
-          type="button"
-          onClick={handleRefresh}
-          disabled={isPending}
-          className="rounded-lg border border-indigo-500/30 bg-indigo-900/20 px-4 py-2.5 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-900/40 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {isPending ? "스캔 중..." : "지금 다시 스캔"}
-        </button>
+        <div className="flex gap-2">
+          {(["standard", "deep"] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => handleScan(mode)}
+              disabled={isPending}
+              className="rounded-lg border border-indigo-500/30 bg-indigo-900/20 px-4 py-2.5 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-900/40 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isPending && scanning === mode ? "스캔 중..." : MODE_LABEL[mode]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex gap-4 border-b border-white/10">
+        {(["standard", "deep"] as const).map((mode) => (
+          <button
+            key={mode}
+            type="button"
+            aria-pressed={view === mode}
+            onClick={() => setView(mode)}
+            className={`-mb-px border-b-2 px-1 pb-2 text-sm font-semibold transition ${
+              view === mode ? "border-indigo-400 text-white" : "border-transparent text-[#86868b] hover:text-white"
+            }`}
+          >
+            {MODE_LABEL[mode]} 결과
+          </button>
+        ))}
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">

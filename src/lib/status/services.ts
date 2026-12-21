@@ -1,17 +1,16 @@
 export type MonitoredService = {
   id: string;
   label: string;
+  labelEn?: string;
   url: string;
 };
 
 export const MONITORED_SERVICES: MonitoredService[] = [
-  // cometprod.com은 이 앱이 아니라 외부(Squarespace) 페이지다. "정상"은 페이지가 열린다는 뜻일 뿐이다.
-  { id: "cometprod", label: "cometprod.com (외부 페이지)", url: "https://cometprod.com" },
+  // cometprod.com 루트는 사용하지 않는 외부 페이지, COMET Bundle은 폐기되어 감시하지 않는다.
   { id: "comet-kenet", label: "COMET (kenet)", url: "https://comet.kenet.co.kr" },
-  { id: "acistant", label: "Acistant", url: "https://comet.kenet.co.kr/acistant" },
+  { id: "acistant", label: "ACistant (2026.12.31 폐기 예정)", labelEn: "ACistant (retiring Dec 31, 2026)", url: "https://comet.kenet.co.kr/acistant" },
   { id: "lister", label: "Lister", url: "https://comet.kenet.co.kr/lister" },
-  { id: "app-bundles", label: "COMET Bundle", url: "https://comet.kenet.co.kr/app-bundles" },
-  { id: "stutant", label: "Stutant", url: "https://stutant.kenet.co.kr" },
-  { id: "dailia", label: "DAILIA", url: "https://stutant.kenet.co.kr/dailia" },
-  { id: "minit", label: "MINIT", url: "https://minit.cometprod.com" },
+  { id: "stutant", label: "COMET AI · Stutant", url: "https://stutant.kenet.co.kr" },
+  { id: "dailia", label: "COMET AI · DAILIA", url: "https://stutant.kenet.co.kr/dailia" },
+  { id: "minit", label: "Minit.", url: "https://minit.cometprod.com" },
 ];

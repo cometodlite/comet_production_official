@@ -70,9 +70,17 @@ Set `CRON_SECRET` in every Vercel environment so `vercel.json`'s hourly cron (`/
 
 `vercel.json` crons only run on Vercel. A self-hosted (Docker) deployment needs its own hourly scheduler that calls `/api/security/scan` with the same bearer header.
 
-## Developer Portal
+## Status Page and Developer Portal
 
-`/staff/portal` is an internal page for `COMET DEVELOPS`, `COMET Dev.`, and `COMET 이사회` accounts. It shows live availability and response time for the services listed in `src/lib/status/services.ts` (refreshed every 30 seconds while open, via `/api/status`) and project status from `src/data/developers.ts`. No uptime history is stored and no alerts are sent.
+`/status` is a public page showing live availability and response time for the services listed in `src/lib/status/services.ts` (refreshed every 30 seconds while open, via the public `/api/status`, with probes cached for 15 seconds) and project status from `src/data/developers.ts`. No uptime history is stored and no alerts are sent.
+
+`/staff/portal` is an internal page for `COMET DEVELOPS`, `COMET Dev.`, and `COMET 이사회` accounts. It shows the same status plus internal links.
+
+`/portal` is where people who borrow a COMET PRODUCTION domain for development register with the developer portal (a COMET account is required). `COMET 이사회` and `COMET DEVELOPS` accounts are exempt; they approve or reject applications on `/staff/portal`. Registration is a record and a review step only — it does not technically block unregistered use of a domain. Applications are stored in the `comet_developer_applications` table (or `.data/developer-applications.json` without a database).
+
+## Security Scans
+
+`/security` is visible to `COMET 이사회` only. The standard scan (TLS, security headers, exposed files, DNS) runs hourly and on demand. The deep scan (on demand) also checks CVEs: this app's production npm packages against OSV.dev, the Node.js runtime against nodejs.org data, and server software versions that the targets disclose against NVD, flagging entries in the CISA KEV catalog. Only software names and versions are sent out. `NVD_API_KEY` is optional. The package check does not cover services built from other codebases.
 
 Staff codes are separated by staff group and should be configured as server-side environment variables:
 

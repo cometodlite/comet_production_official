@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { logout } from "@/app/actions/auth";
 import { requireCurrentUser } from "@/lib/auth/current-user";
@@ -32,6 +33,14 @@ export default async function AccountPage() {
           <InfoRow label="계정 구분" value="일반 회원" />
           <InfoRow label="가입일" value={joinedAt} />
         </dl>
+
+        <p className="mt-6 text-sm leading-relaxed text-[#86868b]">
+          COMET PRODUCTION의 도메인을 빌려 개발한다면{" "}
+          <Link href="/portal" className="font-semibold text-white hover:text-amber-300">
+            개발자 포털에 가입
+          </Link>
+          해야 합니다.
+        </p>
 
         <form action={logout} className="mt-8">
           <button className="rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white/80 transition hover:border-white/35 hover:text-white">

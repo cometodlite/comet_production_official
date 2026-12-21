@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import ServiceStatusPanel from "@/components/staff/ServiceStatusPanel";
-import { developers, STATUS_META, type DevWork } from "@/data/developers";
+import ApplicationReview from "@/components/portal/ApplicationReview";
+import ProjectStatusList from "@/components/status/ProjectStatusList";
+import ServiceStatusPanel from "@/components/status/ServiceStatusPanel";
 import { requireStaffUser } from "@/lib/auth/current-user";
-import { canAccessPortal } from "@/lib/auth/portal-access";
+import { canAccessPortal, isPortalRegistrationExempt } from "@/lib/auth/portal-access";
+import { listApplications } from "@/lib/developer-portal/store";
 import { getStatusSnapshot } from "@/lib/status/probe";
 
 export const metadata: Metadata = {
@@ -17,13 +19,16 @@ export default async function DeveloperPortalPage() {
   const user = await requireStaffUser();
   if (!canAccessPortal(user.staffGroup)) redirect("/staff/unauthorized");
 
-  const snapshot = await getStatusSnapshot();
-  const projects = developers.flatMap((developer) =>
-    flattenWorks([...developer.web, ...developer.games]).map((work) => ({ ...work, owner: developer.name })),
-  );
+  const canReview = isPortalRegistrationExempt(user);
+  const [snapshot, applications] = await Promise.all([
+    getStatusSnapshot(),
+    canReview ? listApplications() : Promise.resolve([]),
+  ]);
   const links = [
     { label: "GitHub 저장소", href: REPOSITORY_URL },
     ...(user.staffGroup === "board" ? [{ label: "보안 점검", href: "/security" }] : []),
+    { label: "공개 상태 페이지", href: "/status" },
+    { label: "가입 안내 페이지", href: "/portal" },
     { label: "사원 페이지", href: "/staff" },
   ];
 
@@ -46,36 +51,11 @@ export default async function DeveloperPortalPage() {
         </nav>
       </header>
 
+      {canReview && <ApplicationReview applications={applications} />}
+
       <ServiceStatusPanel initial={snapshot} />
 
-      <section>
-        <h2 className="mb-4 text-lg font-bold text-white">프로젝트 현황</h2>
-        <ul className="divide-y divide-white/10 rounded-lg border border-white/10">
-          {projects.map((project) => (
-            <li key={`${project.owner}-${project.name}`} className="flex flex-wrap items-center justify-between gap-2 px-4 py-4">
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-white">
-                  {project.url ? (
-                    <a href={project.url} target="_blank" rel="noreferrer" className="hover:underline">
-                      {project.name}
-                    </a>
-                  ) : (
-                    project.name
-                  )}
-                </p>
-                <p className="mt-1 text-xs text-[#86868b]">담당 {project.owner}</p>
-              </div>
-              <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${STATUS_META[project.status].className}`}>
-                {STATUS_META[project.status].ko}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProjectStatusList />
     </div>
   );
-}
-
-function flattenWorks(works: DevWork[]): DevWork[] {
-  return works.flatMap((work) => [work, ...flattenWorks(work.children ?? [])]);
 }

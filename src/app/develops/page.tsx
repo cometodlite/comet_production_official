@@ -315,20 +315,20 @@ export default function DevelopsPage() {
                       {t("플레이하기", "Play Now")} →
                     </p>
                   </a>
-                  {/* PULSE BLOOM */}
+                  {/* Aquarelle */}
                   <div className="rounded-2xl p-6 border transition-all"
                     style={{ borderColor: "rgba(139,92,246,0.28)", background: "rgba(139,92,246,0.05)" }}>
                     <div className="flex flex-wrap gap-2 mb-3">
-                      <span className="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-full border text-orange-300 border-orange-500/30 bg-orange-500/10">
-                        {t("개발 중단", "Discontinued")}
+                      <span className="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-full border text-sky-300 border-sky-500/30 bg-sky-500/10">
+                        {t("개발 중", "In Development")}
                       </span>
                       <span className="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-full border text-violet-300 border-violet-500/30 bg-violet-500/10">
                         {t("리듬 게임", "Rhythm")}
                       </span>
                     </div>
-                    <h4 className="font-bold text-white mb-1">PULSE BLOOM</h4>
+                    <h4 className="font-bold text-white mb-1">Aquarelle</h4>
                     <p className="text-xs mb-2" style={{ color: "rgba(167,139,250,0.6)" }}>
-                      {t("웹 리듬 게임", "Web Rhythm Game")}
+                      {t("웹 리듬 게임 · 구 PULSE BLOOM", "Web Rhythm Game · formerly PULSE BLOOM")}
                     </p>
                     <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.35)" }}>
                       {t("노트에 맞춰 꽃을 피우는 모바일 퍼스트 리듬 게임.",
@@ -552,20 +552,20 @@ export default function DevelopsPage() {
             </motion.a>
           </StaggerItem>
 
-          {/* PULSE BLOOM */}
+          {/* Aquarelle */}
           <StaggerItem>
             <motion.div className="glass-card border border-violet-500/25 bg-gradient-to-b from-violet-950/20 to-transparent p-6 h-full hover:border-violet-500/50 transition-all"
               whileHover={{ y: -4, transition: { duration: 0.2 } }}>
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="text-[10px] font-bold tracking-widest px-2 py-1 rounded-full border text-orange-300 border-orange-500/30 bg-orange-500/10">
-                  {t("개발 중단", "Discontinued")}
+                <span className="text-[10px] font-bold tracking-widest px-2 py-1 rounded-full border text-sky-300 border-sky-500/30 bg-sky-500/10">
+                  {t("개발 중", "In Development")}
                 </span>
                 <span className="text-[10px] font-bold tracking-widest px-2 py-1 rounded-full border text-violet-300 border-violet-500/30 bg-violet-500/10">
                   {t("리듬 게임", "Rhythm Game")}
                 </span>
               </div>
-              <h4 className="text-lg font-bold text-white mb-1">PULSE BLOOM</h4>
-              <p className="text-violet-400/70 text-xs mb-3">{t("웹 리듬 게임", "Web Rhythm Game")}</p>
+              <h4 className="text-lg font-bold text-white mb-1">Aquarelle</h4>
+              <p className="text-violet-400/70 text-xs mb-3">{t("웹 리듬 게임 · 구 PULSE BLOOM", "Web Rhythm Game · formerly PULSE BLOOM")}</p>
               <p className="text-[#86868b]/80 text-xs leading-relaxed">
                 {t(
                   "노트에 맞춰 꽃을 피우는 모바일 퍼스트 웹 리듬 게임. 타점마다 꽃잎이 피어오르는 오리지널 브라우저 리듬 경험.",
@@ -576,6 +576,21 @@ export default function DevelopsPage() {
           </StaggerItem>
 
         </StaggerContainer>
+      </section>
+
+      {/* ── 개발자 포털 가입 안내 ── */}
+      <section className="max-w-5xl mx-auto px-6 pb-6">
+        <FadeUp>
+          <p className="text-sm leading-relaxed text-center" style={{ color: "rgba(255,255,255,0.5)" }}>
+            {t(
+              "COMET PRODUCTION의 도메인을 빌려 개발한다면 개발자 포털에 가입해야 합니다.",
+              "Developing on a domain borrowed from COMET PRODUCTION requires developer portal registration.",
+            )}{" "}
+            <Link href="/portal" className="font-semibold text-white hover:underline">
+              {t("가입하기 →", "Register (Korean) →")}
+            </Link>
+          </p>
+        </FadeUp>
       </section>
 
       {/* ── EDU 종료 안내 ── */}
@@ -606,7 +621,7 @@ export default function DevelopsPage() {
                 {t("COMET EDU 해산 및 StudyLab 서비스 종료 안내", "COMET EDU Dissolution and StudyLab Closure")}
               </p>
               <p className="text-sm" style={{ color: "rgba(255,255,255,0.35)" }}>
-                {t("2026년 7월 17일 공식 해산 · StudyLab 8월 1일 서비스 종료", "Dissolved July 17, 2026 · StudyLab service ends August 1")}
+                {t("2026년 7월 17일 공식 해산 · StudyLab 서비스 종료 · 후속 서비스는 Minit.", "Dissolved July 17, 2026 · StudyLab closed · succeeded by Minit.")}
               </p>
             </div>
             <span

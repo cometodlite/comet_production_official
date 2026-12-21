@@ -2,16 +2,16 @@
 
 import { requireStaffGroup } from "@/lib/auth/current-user";
 import { runSecurityScan } from "@/lib/security/scan";
-import type { SecurityScanRun } from "@/lib/security/store";
+import type { ScanMode, SecurityScanRun } from "@/lib/security/store";
 
 /**
- * 이사회 전용: /security 페이지의 "지금 다시 스캔" 버튼에서 호출됩니다.
+ * 이사회 전용: /security 페이지의 "일반 스캔"/"정밀 스캔" 버튼에서 호출됩니다.
  */
-export async function triggerSecurityScan(): Promise<{ run: SecurityScanRun } | { error: string }> {
+export async function triggerSecurityScan(mode: ScanMode): Promise<{ run: SecurityScanRun } | { error: string }> {
   await requireStaffGroup("board");
 
   try {
-    const run = await runSecurityScan("manual");
+    const run = await runSecurityScan("manual", mode === "deep" ? "deep" : "standard");
     return { run };
   } catch (e) {
     console.error("triggerSecurityScan error:", e);

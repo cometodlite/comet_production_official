@@ -13,10 +13,13 @@ export type TargetScanResult = {
   erroredAt?: string;
 };
 
+export type ScanMode = "standard" | "deep";
+
 export type SecurityScanRun = {
   id: string;
   ranAt: string;
   trigger: "cron" | "manual";
+  mode: ScanMode;
   results: TargetScanResult[];
 };
 
@@ -51,6 +54,7 @@ async function ensureDatabase(sql: SqlClient) {
         results JSONB NOT NULL
       )
     `;
+    await sql`ALTER TABLE comet_security_scans ADD COLUMN IF NOT EXISTS mode TEXT NOT NULL DEFAULT 'standard'`;
   })();
   await databaseReady;
 }
@@ -67,7 +71,7 @@ async function ensureLocalStore() {
 async function readLocalRuns(): Promise<SecurityScanRun[]> {
   await ensureLocalStore();
   const raw = await fs.readFile(SCANS_FILE, "utf8");
-  return JSON.parse(raw) as SecurityScanRun[];
+  return (JSON.parse(raw) as SecurityScanRun[]).map((run) => ({ ...run, mode: run.mode === "deep" ? "deep" : "standard" }));
 }
 
 async function writeLocalRuns(runs: SecurityScanRun[]) {
@@ -77,44 +81,50 @@ async function writeLocalRuns(runs: SecurityScanRun[]) {
 
 export async function saveSecurityScanRun(input: {
   trigger: "cron" | "manual";
+  mode: ScanMode;
   results: TargetScanResult[];
 }): Promise<SecurityScanRun> {
   const run: SecurityScanRun = {
     id: randomBytes(12).toString("base64url"),
     ranAt: new Date().toISOString(),
     trigger: input.trigger,
+    mode: input.mode,
     results: input.results,
   };
 
+  // 일반/정밀 기록은 따로 보관해, 매시간 도는 일반 스캔이 정밀 스캔 결과를 밀어내지 않게 합니다.
   const sql = getSqlClient();
   if (sql) {
     await ensureDatabase(sql);
     await sql`
-      INSERT INTO comet_security_scans (id, ran_at, trigger, results)
-      VALUES (${run.id}, ${run.ranAt}, ${run.trigger}, ${JSON.stringify(run.results)})
+      INSERT INTO comet_security_scans (id, ran_at, trigger, mode, results)
+      VALUES (${run.id}, ${run.ranAt}, ${run.trigger}, ${run.mode}, ${JSON.stringify(run.results)})
     `;
     await sql`
       DELETE FROM comet_security_scans
-      WHERE id NOT IN (
-        SELECT id FROM comet_security_scans ORDER BY ran_at DESC LIMIT ${MAX_RETAINED_RUNS}
+      WHERE mode = ${run.mode} AND id NOT IN (
+        SELECT id FROM comet_security_scans WHERE mode = ${run.mode} ORDER BY ran_at DESC LIMIT ${MAX_RETAINED_RUNS}
       )
     `;
     return run;
   }
 
-  const runs = await readLocalRuns();
-  runs.unshift(run);
-  await writeLocalRuns(runs.slice(0, MAX_RETAINED_RUNS));
+  const runs = [run, ...(await readLocalRuns())];
+  const kept = (["standard", "deep"] as const).flatMap((mode) =>
+    runs.filter((item) => item.mode === mode).slice(0, MAX_RETAINED_RUNS),
+  );
+  await writeLocalRuns(kept.sort((a, b) => b.ranAt.localeCompare(a.ranAt)));
   return run;
 }
 
-export async function getLatestSecurityScan(): Promise<SecurityScanRun | null> {
+export async function getLatestSecurityScan(mode: ScanMode): Promise<SecurityScanRun | null> {
   const sql = getSqlClient();
   if (sql) {
     await ensureDatabase(sql);
     const rows = (await sql`
-      SELECT id, ran_at, trigger, results
+      SELECT id, ran_at, trigger, mode, results
       FROM comet_security_scans
+      WHERE mode = ${mode}
       ORDER BY ran_at DESC
       LIMIT 1
     `) as Record<string, unknown>[];
@@ -123,12 +133,13 @@ export async function getLatestSecurityScan(): Promise<SecurityScanRun | null> {
       id: String(rows[0].id),
       ranAt: rows[0].ran_at instanceof Date ? rows[0].ran_at.toISOString() : String(rows[0].ran_at),
       trigger: rows[0].trigger === "manual" ? "manual" : "cron",
+      mode,
       results: rows[0].results as TargetScanResult[],
     };
   }
 
   const runs = await readLocalRuns();
-  return runs[0] || null;
+  return runs.find((run) => run.mode === mode) || null;
 }
 
 export async function listRecentSecurityScans(limit = 10): Promise<SecurityScanRun[]> {
@@ -136,7 +147,7 @@ export async function listRecentSecurityScans(limit = 10): Promise<SecurityScanR
   if (sql) {
     await ensureDatabase(sql);
     const rows = (await sql`
-      SELECT id, ran_at, trigger, results
+      SELECT id, ran_at, trigger, mode, results
       FROM comet_security_scans
       ORDER BY ran_at DESC
       LIMIT ${limit}
@@ -145,6 +156,7 @@ export async function listRecentSecurityScans(limit = 10): Promise<SecurityScanR
       id: String(row.id),
       ranAt: row.ran_at instanceof Date ? row.ran_at.toISOString() : String(row.ran_at),
       trigger: row.trigger === "manual" ? "manual" : "cron",
+      mode: row.mode === "deep" ? "deep" : "standard",
       results: row.results as TargetScanResult[],
     }));
   }

@@ -2,7 +2,8 @@ import "server-only";
 
 import { SECURITY_TARGETS } from "@/lib/security/targets";
 import { checkTlsCertificate, checkSecurityHeaders, checkExposedFiles, checkDns } from "@/lib/security/checks";
-import { saveSecurityScanRun, type TargetScanResult } from "@/lib/security/store";
+import { runCveChecks } from "@/lib/security/cve";
+import { saveSecurityScanRun, type ScanMode, type TargetScanResult } from "@/lib/security/store";
 
 async function scanTarget(target: (typeof SECURITY_TARGETS)[number]): Promise<TargetScanResult> {
   try {
@@ -28,7 +29,11 @@ async function scanTarget(target: (typeof SECURITY_TARGETS)[number]): Promise<Ta
   }
 }
 
-export async function runSecurityScan(trigger: "cron" | "manual") {
-  const results = await Promise.all(SECURITY_TARGETS.map(scanTarget));
-  return saveSecurityScanRun({ trigger, results });
+/** standard: 운영 도메인 기본 점검. deep: 기본 점검 + 공개 취약점 데이터베이스(CVE) 대조. */
+export async function runSecurityScan(trigger: "cron" | "manual", mode: ScanMode = "standard") {
+  const [targets, cve] = await Promise.all([
+    Promise.all(SECURITY_TARGETS.map(scanTarget)),
+    mode === "deep" ? runCveChecks() : Promise.resolve([]),
+  ]);
+  return saveSecurityScanRun({ trigger, mode, results: [...cve, ...targets] });
 }
