@@ -94,6 +94,11 @@ export const developers: Developer[] = [
         description: { ko: "UNITED를 기반으로 한 스토리 MMORPG. 공식 폐기되었습니다.", en: "A story-driven MMORPG built on UNITED. Officially retired." },
         status: "abandoned",
       },
+      {
+        name: "Chemistry Lab",
+        description: { ko: "COMET DEVELOPS의 웹게임. 폐기되었습니다.", en: "A COMET DEVELOPS web game. Retired." },
+        status: "abandoned",
+      },
     ],
     web: [
       { name: "COMET PRODUCTION Co. 홈페이지", status: "live" },

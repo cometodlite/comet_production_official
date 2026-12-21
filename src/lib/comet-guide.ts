@@ -87,6 +87,7 @@ COMET AI: COMET DEVELOPS가 만든 AI 서비스 브랜드로, 학습을 돕는 S
 - Aquarelle: 웹 리듬게임 PULSE BLOOM이 Aquarelle라는 이름으로 다시 개발을 시작했다. 아직 개발 중이다.
 - ACistant: 2026년 12월 31일에 폐기될 예정이다. 그 날짜 이후에는 현재 서비스로 안내하지 않는다.
 - COMET Bundle: 폐기되었다. 현재 서비스로 안내하지 않는다.
+- Chemistry Lab: 폐기되었다. 현재 서비스로 안내하지 않는다.
 - cometprod.com: 사용하지 않는 외부 페이지다. 공식 홈페이지로 안내하지 않는다.
 
 채용: 상시채용 중이며 아티스트 매니저(ENTERTAINERS), 게임 기획자(DEVELOPS), 프론트엔드 개발자(DEVELOPS) 포지션이 있다. /careers 페이지에서 상세 내용을 확인하고 /contact 페이지로 지원할 수 있다.
