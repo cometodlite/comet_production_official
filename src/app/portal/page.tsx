@@ -45,7 +45,7 @@ async function PortalBody({ user }: { user: Awaited<ReturnType<typeof getCurrent
 
   if (isPortalRegistrationExempt(user)) {
     return (
-      <Notice text="이사회 및 COMET DEVELOPS 소속은 가입 대상이 아닙니다. 가입 신청 심사는 내부 개발자 포털에서 합니다.">
+      <Notice text="이사회 및 COMET DEVELOPS 소속은 가입 대상이 아닙니다. 가입 신청 심사는 이사회가 내부 개발자 포털에서 합니다.">
         <ActionLink href="/staff/portal" label="내부 개발자 포털" />
       </Notice>
     );

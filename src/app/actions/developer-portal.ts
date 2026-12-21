@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser, requireStaffUser } from "@/lib/auth/current-user";
-import { isPortalRegistrationExempt } from "@/lib/auth/portal-access";
+import { canManagePortal, isPortalRegistrationExempt } from "@/lib/auth/portal-access";
 import { normalizeDomain } from "@/lib/developer-portal/domain";
 import { createApplication, listApplicationsByUser, reviewApplication } from "@/lib/developer-portal/store";
 
@@ -60,7 +60,7 @@ export async function applyDeveloperPortal(
 
 export async function reviewDeveloperApplication(formData: FormData) {
   const user = await requireStaffUser();
-  if (!isPortalRegistrationExempt(user)) return;
+  if (!canManagePortal(user)) return;
 
   const id = String(formData.get("id") || "");
   const decision = formData.get("decision");

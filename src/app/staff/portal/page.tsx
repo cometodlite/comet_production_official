@@ -5,7 +5,7 @@ import ApplicationReview from "@/components/portal/ApplicationReview";
 import ProjectStatusList from "@/components/status/ProjectStatusList";
 import ServiceStatusPanel from "@/components/status/ServiceStatusPanel";
 import { requireStaffUser } from "@/lib/auth/current-user";
-import { canAccessPortal, isPortalRegistrationExempt } from "@/lib/auth/portal-access";
+import { canAccessPortal, canManagePortal } from "@/lib/auth/portal-access";
 import { listApplications } from "@/lib/developer-portal/store";
 import { getStatusSnapshot } from "@/lib/status/probe";
 
@@ -19,10 +19,10 @@ export default async function DeveloperPortalPage() {
   const user = await requireStaffUser();
   if (!canAccessPortal(user.staffGroup)) redirect("/staff/unauthorized");
 
-  const canReview = isPortalRegistrationExempt(user);
+  const canManage = canManagePortal(user);
   const [snapshot, applications] = await Promise.all([
     getStatusSnapshot(),
-    canReview ? listApplications() : Promise.resolve([]),
+    canManage ? listApplications() : Promise.resolve([]),
   ]);
   const links = [
     { label: "GitHub 저장소", href: REPOSITORY_URL },
@@ -51,7 +51,7 @@ export default async function DeveloperPortalPage() {
         </nav>
       </header>
 
-      {canReview && <ApplicationReview applications={applications} />}
+      {canManage && <ApplicationReview applications={applications} />}
 
       <ServiceStatusPanel initial={snapshot} />
 

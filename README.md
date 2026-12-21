@@ -76,7 +76,7 @@ Set `CRON_SECRET` in every Vercel environment so `vercel.json`'s hourly cron (`/
 
 `/staff/portal` is an internal page for `COMET DEVELOPS`, `COMET Dev.`, and `COMET 이사회` accounts. It shows the same status plus internal links.
 
-`/portal` is where people who borrow a COMET PRODUCTION domain for development register with the developer portal (a COMET account is required). `COMET 이사회` and `COMET DEVELOPS` accounts are exempt; they approve or reject applications on `/staff/portal`. Registration is a record and a review step only — it does not technically block unregistered use of a domain. Applications are stored in the `comet_developer_applications` table (or `.data/developer-applications.json` without a database).
+`/portal` is where people who borrow a COMET PRODUCTION domain for development register with the developer portal (a COMET account is required). `COMET 이사회` and `COMET DEVELOPS` accounts are exempt. Only `COMET 이사회` accounts can see the applications and approve, reject, or revoke them on `/staff/portal`. Registration is a record and a review step only — it does not technically block unregistered use of a domain. Applications are stored in the `comet_developer_applications` table (or `.data/developer-applications.json` without a database).
 
 ## Security Scans
 
