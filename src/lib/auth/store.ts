@@ -5,7 +5,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
-import type { StaffGroup } from "@/lib/auth/staff-groups";
+import { normalizeStaffGroup, type StaffGroup } from "@/lib/auth/staff-groups";
 import type { ExamQuestionData, ExamSetMeta } from "@/lib/evaluation/exam-types";
 
 const scrypt = promisify(scryptCallback);
@@ -124,10 +124,6 @@ function getSqlClient() {
   return sqlClient;
 }
 
-function normalizeStaffGroupValue(value: unknown): StaffGroup | undefined {
-  return value === "entertainers" || value === "develops" || value === "board" ? value : undefined;
-}
-
 function mapTimestamp(value: unknown) {
   if (!value) return null;
   return value instanceof Date ? value.toISOString() : String(value);
@@ -140,7 +136,7 @@ function mapDatabaseUser(row: Record<string, unknown>): UserRecord {
     name: String(row.name),
     email: String(row.email),
     role: row.role === "staff" ? "staff" : "public",
-    staffGroup: normalizeStaffGroupValue(row.staff_group),
+    staffGroup: normalizeStaffGroup(row.staff_group as string | null),
     staffCodeHash: row.staff_code_hash ? String(row.staff_code_hash) : undefined,
     staffCodeSalt: row.staff_code_salt ? String(row.staff_code_salt) : undefined,
     staffCodeChangedAt: mapTimestamp(row.staff_code_changed_at),
@@ -269,7 +265,7 @@ function normalizeUserRecord(user: UserRecord): UserRecord {
   return {
     ...user,
     role: user.role === "staff" ? "staff" : "public",
-    staffGroup: normalizeStaffGroupValue(user.staffGroup),
+    staffGroup: normalizeStaffGroup(user.staffGroup),
     staffCodeChangedAt: user.staffCodeChangedAt || null,
   };
 }
