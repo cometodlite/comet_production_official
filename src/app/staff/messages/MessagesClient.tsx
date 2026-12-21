@@ -25,6 +25,7 @@ function groupLabel(g: string | null) {
   if (g === "entertainers") return "ENT";
   if (g === "develops") return "DEV";
   if (g === "board") return "BOD";
+  if (g === "comet-dev") return "C.DEV";
   return "—";
 }
 
