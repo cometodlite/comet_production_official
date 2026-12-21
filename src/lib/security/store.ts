@@ -24,8 +24,7 @@ export type SecurityScanRun = {
 };
 
 const LOCAL_FILE = path.join(process.cwd(), ".data", "security-scans.json");
-const VERCEL_FILE = "/tmp/comet-security-scans.json";
-const SCANS_FILE = process.env.SECURITY_SCANS_STORE_PATH || (process.env.VERCEL ? VERCEL_FILE : LOCAL_FILE);
+const SCANS_FILE = process.env.SECURITY_SCANS_STORE_PATH || LOCAL_FILE;
 const MAX_RETAINED_RUNS = 30;
 
 type SqlClient = ReturnType<typeof neon>;

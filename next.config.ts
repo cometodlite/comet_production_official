@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { allowedOrigins: ["comet.kenet.co.kr", "comet.cometprod.com"] },
   },
-  // 회사 서버(Docker) 빌드에서만 standalone 출력을 만든다. Vercel 빌드는 그대로.
+  // 회사 서버(Docker) 빌드에서만 standalone 출력을 만든다.
   ...(process.env.COMET_STANDALONE ? { output: "standalone" as const } : {}),
   turbopack: {
     // Prevent a parent-level lockfile from being treated as this project's root.

@@ -14,17 +14,11 @@ const LOCAL_BOARD_NOTICES_FILE = path.join(process.cwd(), ".data", "board-notice
 const LOCAL_SCORES_FILE = path.join(process.cwd(), ".data", "evaluation-scores.json");
 const LOCAL_EXAM_QUESTIONS_FILE = path.join(process.cwd(), ".data", "exam-questions.json");
 const LOCAL_WRITTEN_GRADES_FILE = path.join(process.cwd(), ".data", "written-grades.json");
-const VERCEL_USERS_FILE = "/tmp/comet-production-users.json";
-const VERCEL_BOARD_NOTICES_FILE = "/tmp/comet-production-board-notices.json";
-const VERCEL_SCORES_FILE = "/tmp/comet-evaluation-scores.json";
-const VERCEL_EXAM_QUESTIONS_FILE = "/tmp/comet-exam-questions.json";
-const VERCEL_WRITTEN_GRADES_FILE = "/tmp/comet-written-grades.json";
-const USERS_FILE =
-  process.env.AUTH_STORE_PATH || (process.env.VERCEL ? VERCEL_USERS_FILE : LOCAL_USERS_FILE);
-const BOARD_NOTICES_FILE = process.env.BOARD_NOTICES_STORE_PATH || (process.env.VERCEL ? VERCEL_BOARD_NOTICES_FILE : LOCAL_BOARD_NOTICES_FILE);
-const SCORES_FILE = process.env.SCORES_STORE_PATH || (process.env.VERCEL ? VERCEL_SCORES_FILE : LOCAL_SCORES_FILE);
-const EXAM_QUESTIONS_FILE = process.env.EXAM_QUESTIONS_STORE_PATH || (process.env.VERCEL ? VERCEL_EXAM_QUESTIONS_FILE : LOCAL_EXAM_QUESTIONS_FILE);
-const WRITTEN_GRADES_FILE = process.env.WRITTEN_GRADES_STORE_PATH || (process.env.VERCEL ? VERCEL_WRITTEN_GRADES_FILE : LOCAL_WRITTEN_GRADES_FILE);
+const USERS_FILE = process.env.AUTH_STORE_PATH || LOCAL_USERS_FILE;
+const BOARD_NOTICES_FILE = process.env.BOARD_NOTICES_STORE_PATH || LOCAL_BOARD_NOTICES_FILE;
+const SCORES_FILE = process.env.SCORES_STORE_PATH || LOCAL_SCORES_FILE;
+const EXAM_QUESTIONS_FILE = process.env.EXAM_QUESTIONS_STORE_PATH || LOCAL_EXAM_QUESTIONS_FILE;
+const WRITTEN_GRADES_FILE = process.env.WRITTEN_GRADES_STORE_PATH || LOCAL_WRITTEN_GRADES_FILE;
 
 type SqlClient = ReturnType<typeof neon>;
 

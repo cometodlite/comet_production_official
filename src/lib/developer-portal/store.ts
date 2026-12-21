@@ -6,9 +6,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 const LOCAL_FILE = path.join(process.cwd(), ".data", "developer-applications.json");
-const VERCEL_FILE = "/tmp/comet-developer-applications.json";
-const APPLICATIONS_FILE =
-  process.env.DEVELOPER_APPLICATIONS_STORE_PATH || (process.env.VERCEL ? VERCEL_FILE : LOCAL_FILE);
+const APPLICATIONS_FILE = process.env.DEVELOPER_APPLICATIONS_STORE_PATH || LOCAL_FILE;
 
 export type ApplicationStatus = "pending" | "approved" | "rejected";
 

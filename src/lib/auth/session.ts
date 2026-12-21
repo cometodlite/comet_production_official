@@ -21,8 +21,8 @@ type SessionPayload = {
 
 function getSecret() {
   if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
-  if (process.env.VERCEL) {
-    throw new Error("AUTH_SECRET is required in Vercel environments.");
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET is required in production.");
   }
   return "comet-production-local-auth-secret";
 }

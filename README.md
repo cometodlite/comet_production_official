@@ -18,22 +18,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site runs on the company server with Docker (`docker-compose.self-hosted.yml`). Pushing to GitHub does not deploy it.
 
 ## Authentication Storage
 
@@ -47,7 +34,7 @@ POSTGRES_PRISMA_URL
 
 On startup, the app creates a `comet_users` table if it does not already exist. Local development falls back to `.data/users.json` when no database URL is configured.
 
-Set `AUTH_SECRET` in every Vercel environment that serves authenticated routes.
+Set `AUTH_SECRET` on the server. In production the app refuses to sign or verify sessions without it.
 
 Account roles are separated:
 
@@ -66,9 +53,7 @@ Staff who need a signup code can use `/contact?type=staff-code` to send a staff 
 
 `/security` runs hourly, non-intrusive security checks (TLS/certificate expiry, HTTP security headers, sensitive file exposure, DNS/DMARC/SPF status, dangling CNAME) against the COMET PRODUCTION domains listed in `src/lib/security/targets.ts`, and stores results in `comet_security_scans` (or `.data/security-scans.json` locally). The page itself is restricted to `COMET 이사회` accounts and includes a manual "지금 다시 스캔" button.
 
-Set `CRON_SECRET` in every Vercel environment so `vercel.json`'s hourly cron (`/api/security/scan`) can authenticate — Vercel automatically sends `Authorization: Bearer $CRON_SECRET` on cron-triggered requests once that variable is set.
-
-`vercel.json` crons only run on Vercel. A self-hosted (Docker) deployment needs its own hourly scheduler that calls `/api/security/scan` with the same bearer header.
+Set `CRON_SECRET` on the server. An hourly scheduler on the host calls `/api/security/scan` with `Authorization: Bearer $CRON_SECRET`.
 
 ## Status Page and Developer Portal
 
